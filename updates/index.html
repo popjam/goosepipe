@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Updates</title>
+<style>
+:root { --bg:#fff; --fg:#000; --muted:#777; --track:#e6e6e6; }
+@media (prefers-color-scheme: dark) { :root { --bg:#000; --fg:#fff; --muted:#888; --track:#222; } }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:520px; margin:0 auto; padding:40px 16px; }
+h1 { font-size:15px; font-weight:600; margin:0 0 32px; }
+.u { margin:0 0 28px; }
+.row { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:8px; }
+.name { font-weight:500; }
+.pct { font-variant-numeric:tabular-nums; }
+.bar { height:4px; background:var(--track); }
+.bar div { height:100%; background:var(--fg); transition:width .6s; }
+.meta { color:var(--muted); font-size:13px; margin-top:6px; font-variant-numeric:tabular-nums; }
+.done .bar div { background:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Updates</h1>
+  <div id="list"></div>
+</main>
+<script>
+const SOURCES = [
+  'https://api.github.com/repos/popjam/goosepipe/contents/updates.json?ref=progress',
+  'https://raw.githubusercontent.com/popjam/goosepipe/progress/updates.json',
+];
+async function load() {
+  for (const url of SOURCES) {
+    try {
+      const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) continue;
+      const j = await r.json();
+      return j.content ? JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)))) : j;
+    } catch (e) {}
+  }
+  return null;
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function render() {
+  const p = await load();
+  const list = document.getElementById('list');
+  if (!p) { list.textContent = "Can't load"; return; }
+  list.innerHTML = p.updates.map(u => {
+    const pct = u.total ? Math.round(100 * u.done / u.total) : 0;
+    const done = u.done >= u.total;
+    return `<div class="u ${done ? 'done' : ''}"><div class="row"><span class="name">${esc(u.name)}</span>` +
+      `<span class="pct">${done ? 'Done' : pct + '%'}</span></div>` +
+      `<div class="bar"><div style="width:${pct}%"></div></div>` +
+      `<div class="meta">${u.done} of ${u.total} tasks</div></div>`;
+  }).join('');
+}
+render();
+setInterval(render, 90000);
+</script>
+</body>
+</html>
