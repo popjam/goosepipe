@@ -21,6 +21,21 @@ h1 { font-size:15px; font-weight:600; margin:0 0 32px; }
 .step { color:var(--muted); font-size:13px; margin-top:6px; }
 .step + .meta { margin-top:2px; }
 .done .bar div { background:var(--muted); }
+:root { --warn:#b26b00; --bad:#c62828; --ok:#2e7d32; }
+@media (prefers-color-scheme: dark) { :root { --warn:#ffb74d; --bad:#ef5350; --ok:#66bb6a; } }
+.lanes { margin:8px 0 0; padding:0; list-style:none; font-size:13px; }
+.lanes li { display:grid; grid-template-columns:7px 1fr auto; column-gap:8px; align-items:baseline; margin:6px 0; }
+.lanes .dot { width:7px; height:7px; border-radius:50%; background:var(--ok); transform:translateY(-1px); }
+.lanes .ln { font-weight:500; }
+.lanes .ls { color:var(--muted); grid-column:2 / 4; }
+.lanes .la { color:var(--muted); font-variant-numeric:tabular-nums; }
+.lanes .waiting .dot { background:var(--muted); opacity:.5; }
+.lanes .quiet .dot { background:var(--warn); }
+.lanes .quiet .la { color:var(--warn); }
+.lanes .stuck .dot, .lanes .failed .dot { background:var(--bad); }
+.lanes .done .dot { background:var(--muted); }
+.health { font-size:13px; margin-top:8px; padding:6px 8px; border-left:3px solid var(--warn); color:var(--warn); }
+.health.bad { border-color:var(--bad); color:var(--bad); }
 </style>
 </head>
 <body>
@@ -44,6 +59,11 @@ async function load() {
   }
   return null;
 }
+const QUIET_MIN = 45;
+const mins = iso => iso ? (Date.now() - Date.parse(iso)) / 60000 : null;
+const span = m => m < 1 ? 'under a minute' : m < 60 ? Math.round(m) + 'm' :
+  m < 1440 ? Math.floor(m / 60) + 'h ' + Math.round(m % 60) + 'm' : Math.round(m / 1440) + 'd';
+const ago = m => m == null ? '' : m < 1 ? 'just now' : span(m) + ' ago';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 async function render() {
   const p = await load();
@@ -57,8 +77,26 @@ async function render() {
       `<span class="pct">${done ? 'Done' : pct + '%'}</span></div>` +
       `<div class="bar"><div style="width:${pct}%"></div></div>` +
       (u.step && !done ? `<div class="step">${esc(u.step)}</div>` : '') +
-      `<div class="meta">${u.done} of ${u.total} tasks</div></div>`;
+      (done ? '' : health(u)) +
+      (done || !u.lanes || !u.lanes.length ? '' : '<ul class="lanes">' + u.lanes.map(l => {
+        const m = mins(l.at);
+        const quiet = l.state === 'working' && m != null && m > QUIET_MIN;
+        const st = l.state === 'working' ? (quiet ? 'quiet for ' + span(m) : ago(m)) : l.state + ' · ' + ago(m);
+        return `<li class="${esc(l.state)}${quiet ? ' quiet' : ''}"><span class="dot"></span><span class="ln">${esc(l.name)}</span>` +
+          `<span class="la">${esc(st)}</span><span class="ls">${esc(l.step || '')}</span></li>`;
+      }).join('') + '</ul>') +
+      `<div class="meta">${u.done} of ${u.total} tasks${u.built ? ` · ${u.built} built, testing` : ''}` +
+      (!done && u.checked ? ` · checked ${ago(mins(u.checked))}` : '') + `</div></div>`;
   }).join('');
+}
+function health(u) {
+  const m = mins(u.checked);
+  const why = u.healthText ? ': ' + esc(u.healthText) : '';
+  if (u.health === 'failed') return `<div class="health bad">Failed${why}</div>`;
+  if (u.health === 'stalled') return `<div class="health">Stalled${why}</div>`;
+  if (u.health === 'paused') return `<div class="health">Paused${why}</div>`;
+  if (m != null && m > QUIET_MIN) return `<div class="health">No check-in for ${esc(span(m))}: may have stopped</div>`;
+  return '';
 }
 render();
 setInterval(render, 90000);
