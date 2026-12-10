@@ -9,7 +9,7 @@
     "slug": "care",
     "title": "Attention & good care",
     "group": "Daily care",
-    "intro": "Care shows what your Tama needs. Meeting the need clears its alert."
+    "intro": "The Care icon shows what your Tama needs. Meeting a need clears its alert."
   },
   {
     "slug": "controls",
@@ -27,7 +27,7 @@
     "slug": "evolution",
     "title": "Growing up",
     "group": "Discover",
-    "intro": "Your Tama grows from an egg to an elder, then a geriatric. Its care decides which forms it takes."
+    "intro": "Your Tama grows through seven life stages, from egg to geriatric. How you care for it decides which adult form it takes."
   },
   {
     "slug": "fishing",
@@ -39,13 +39,13 @@
     "slug": "food",
     "title": "Meals & snacks",
     "group": "Daily care",
-    "intro": "Meals fill the hunger bar. Snacks lift happiness. Both add a little weight."
+    "intro": "Meals restore hunger. Snacks raise happiness. Most foods also add weight."
   },
   {
     "slug": "items",
     "title": "Items",
     "group": "Daily care",
-    "intro": "Things your Tama owns. Food is on the Meals & snacks page."
+    "intro": "Items your Tama owns, including toys and catches from the Pond. Food is listed under Meals & snacks."
   },
   {
     "slug": "library",
@@ -69,7 +69,7 @@
     "slug": "medicine",
     "title": "Sickness & medicine",
     "group": "Daily care",
-    "intro": "Hunger and dirt make your Tama sick. Remove the cause, then give Medicine."
+    "intro": "Leaving your Tama hungry or in a dirty room makes it sick. Fix the cause first, then give Medicine."
   },
   {
     "slug": "menus",
@@ -87,7 +87,7 @@
     "slug": "settings",
     "title": "Settings",
     "group": "Start here",
-    "intro": "Settings belong to you, not your Tama, and carry over to every new generation."
+    "intro": "Settings apply to the device rather than a single Tama, so they carry over to every new generation."
   },
   {
     "slug": "sleep",
@@ -99,7 +99,7 @@
     "slug": "stats",
     "title": "Health & stats",
     "group": "Daily care",
-    "intro": "The heart icon opens Stats. Health shows your Tama\u2019s needs, energy, skills and identity on seven pages. Personality is not open yet."
+    "intro": "The heart icon opens Stats. Health shows your Tama\u2019s needs, energy, skills and identity across seven pages. Personality is not available yet."
   },
   {
     "slug": "world",
@@ -111,13 +111,13 @@
     "slug": "characters/1",
     "title": "Kutchipatchi",
     "group": "Characters",
-    "intro": "A adult form."
+    "intro": "An adult form."
   },
   {
     "slug": "characters/2",
     "title": "Egg",
     "group": "Characters",
-    "intro": "A egg form."
+    "intro": "An egg form."
   },
   {
     "slug": "characters/3",
@@ -141,49 +141,49 @@
     "slug": "characters/6",
     "title": "Mametchi",
     "group": "Characters",
-    "intro": "A adult form."
+    "intro": "An adult form."
   },
   {
     "slug": "characters/7",
     "title": "Maskutchi",
     "group": "Characters",
-    "intro": "A adult form."
+    "intro": "An adult form."
   },
   {
     "slug": "characters/8",
     "title": "Bill",
     "group": "Characters",
-    "intro": "A elder form."
+    "intro": "An elder form."
   },
   {
     "slug": "characters/9",
     "title": "Teapot",
     "group": "Characters",
-    "intro": "A adult form."
+    "intro": "An adult form."
   },
   {
     "slug": "characters/10",
     "title": "Fork",
     "group": "Characters",
-    "intro": "A adult form."
+    "intro": "An adult form."
   },
   {
     "slug": "characters/11",
     "title": "Makkapakka",
     "group": "Characters",
-    "intro": "A adult form."
+    "intro": "An adult form."
   },
   {
     "slug": "characters/12",
     "title": "Teletubby",
     "group": "Characters",
-    "intro": "A adult form."
+    "intro": "An adult form."
   },
   {
     "slug": "characters/13",
     "title": "Shark",
     "group": "Characters",
-    "intro": "A adult form."
+    "intro": "An adult form."
   },
   {
     "slug": "characters/14",
@@ -193,9 +193,9 @@
   },
   {
     "slug": "characters",
-    "title": "Meet the characters",
+    "title": "Characters",
     "group": "Discover",
-    "intro": "14 characters, from egg to geriatric, with each form\u2019s traits and animations."
+    "intro": "14 characters from egg to geriatric, with their stats and animations."
   },
   {
     "slug": "games/17",
@@ -355,7 +355,7 @@
   },
   {
     "slug": "games",
-    "title": "The games room",
+    "title": "Games",
     "group": "Discover",
     "intro": "Every game, how it unlocks and how it scores."
   }
