@@ -9,7 +9,7 @@
     "slug": "care",
     "title": "Attention & good care",
     "group": "Daily care",
-    "intro": "The Care icon shows what your Tama needs. Meeting a need clears its alert."
+    "intro": "Open Care to see your Tama\u2019s most urgent need. Sickness comes first, then hunger, poo, tiredness and sadness. Check again after helping."
   },
   {
     "slug": "controls",
@@ -63,7 +63,7 @@
     "slug": "mail",
     "title": "Mail",
     "group": "Around town",
-    "intro": "Your Tama\u2019s letterbox. Letters are not available yet."
+    "intro": "Your Tama's letterbox. A letter arrives every one to three days, including while the game is closed."
   },
   {
     "slug": "medicine",
