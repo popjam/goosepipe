@@ -21,7 +21,7 @@
     "slug": "corner-shop",
     "title": "Corner Shop",
     "group": "Around town",
-    "intro": "The shop in Littlebug Town. It sells four items at a time and restocks three times a day."
+    "intro": "The shop in Littlebug Town. It sells four items at a time, one to three of each, and restocks three times a day."
   },
   {
     "slug": "evolution",
@@ -39,7 +39,7 @@
     "slug": "food",
     "title": "Meals & snacks",
     "group": "Daily care",
-    "intro": "Meals restore hunger. Snacks raise happiness. Most foods also add weight."
+    "intro": "Meals restore hunger. Snacks mostly raise happiness. Most foods also add weight."
   },
   {
     "slug": "items",
@@ -352,6 +352,12 @@
     "title": "Pool",
     "group": "Games",
     "intro": "8-ball against another Tamagotchi, the whole table on the screen. Pot your group, solids or rings, then the black 8."
+  },
+  {
+    "slug": "games/82",
+    "title": "Waa",
+    "group": "Games",
+    "intro": "Calm your Tamagotchi each time it cries. Wait for the cry: too soon or too late ends the game."
   },
   {
     "slug": "games",
