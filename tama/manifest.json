@@ -360,6 +360,12 @@
     "intro": "Calm your Tamagotchi each time it cries. Wait for the cry: too soon or too late ends the game."
   },
   {
+    "slug": "games/83",
+    "title": "Pipes",
+    "group": "Games",
+    "intro": "Turn the pipe tiles on a 4 by 4 board until the water from the left arrow reaches the right arrow. Solve as many boards as you can in 60 seconds."
+  },
+  {
     "slug": "games",
     "title": "Games",
     "group": "Discover",
