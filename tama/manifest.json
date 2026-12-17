@@ -6,6 +6,12 @@
     "intro": "A player\u2019s guide to Tama."
   },
   {
+    "slug": "board-games",
+    "title": "Board Games",
+    "group": "Around town",
+    "intro": "The shop in Littlebug Town that sells board games. Three boxes are on the shelf, one of each, and a new shelf goes up at midnight."
+  },
+  {
     "slug": "care",
     "title": "Attention & good care",
     "group": "Daily care",
@@ -18,10 +24,10 @@
     "intro": "The Tama has four buttons: A, B, C and D."
   },
   {
-    "slug": "corner-shop",
-    "title": "Corner Shop",
+    "slug": "doctor",
+    "title": "Doctor",
     "group": "Around town",
-    "intro": "The shop in Littlebug Town. It sells four items at a time, one to three of each, and restocks three times a day."
+    "intro": "The doctor\u2019s reception in Littlebug Town. Your Tama pays points for care. Medicine for sickness is still in the Medicine menu."
   },
   {
     "slug": "evolution",
@@ -45,7 +51,7 @@
     "slug": "items",
     "title": "Items",
     "group": "Daily care",
-    "intro": "Items your Tama owns, including toys and catches from the Pond. Food is listed under Meals & snacks."
+    "intro": "Items your Tama owns, including toys, board games and catches from the Pond. Food is listed under Meals & snacks."
   },
   {
     "slug": "library",
@@ -57,7 +63,7 @@
     "slug": "littlebug-town",
     "title": "Littlebug Town",
     "group": "Around town",
-    "intro": "The first town. The Corner Shop and the Pond are open; the Doctor and the Bus Station are not."
+    "intro": "The first town. The Shop, Board Games, the Doctor and the Pond are open; the Bus Station is not."
   },
   {
     "slug": "mail",
@@ -81,13 +87,19 @@
     "slug": "points",
     "title": "Points",
     "group": "Discover",
-    "intro": "Win points by playing games, then spend them at the Corner Shop."
+    "intro": "Win points by playing games, then spend them at the Shop, Board Games and the Doctor."
   },
   {
     "slug": "settings",
     "title": "Settings",
     "group": "Start here",
     "intro": "Settings apply to the device rather than a single Tama, so they carry over to every new generation."
+  },
+  {
+    "slug": "shop",
+    "title": "Shop",
+    "group": "Around town",
+    "intro": "The shop in Littlebug Town. It sells food and goods, four items at a time, one to three of each, and restocks three times a day."
   },
   {
     "slug": "sleep",
@@ -105,7 +117,7 @@
     "slug": "world",
     "title": "World",
     "group": "Around town",
-    "intro": "Places your Tama can visit from the World menu. The Corner Shop and the Pond are open."
+    "intro": "Places your Tama can visit from the World menu. The Shop, Board Games, the Doctor and the Pond are open."
   },
   {
     "slug": "characters/1",
