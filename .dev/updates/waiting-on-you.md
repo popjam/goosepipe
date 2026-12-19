@@ -39,5 +39,19 @@ Mac updates when it wakes". There is no update-level "waiting on James" state wi
 - docs: SKILL.md + AGENTS.md
 - pcstats: apply to pc-stats
 
+## Changes after Neon's second opinion
+-  is cleared (and published as null) at 100%;  refuses a finished update and needs an explicit
+  "" to clear; a new non-empty  clears it (work resumed); setting it resets stalled/paused health to ok.
+- Waiting updates are listed first (waiting, active, finished).
+- Page: while waiting, no quiet-lane amber and no "checked … ago"; stalled/paused/no-check-in lines give way
+  to the waiting line (Failed still wins).
+- JLauncher hints (T3 menu percent and where it leads) skip waiting updates; with only waiting ones, "Waiting".
+- Reason guidance: action first, ~60 characters (120 max).
+- Kept Style.WARNING for amber (the app uses it for warning text everywhere); no new valueColor on list rows,
+  the row icon goes amber instead.
+
 ## Progress
-- Spec written; Neon second opinion pending.
+- cmd: done, installed (backup ~/.goosepipe/bin/gp-update.bak-20261220).
+- page: done, screenshotted at Jelly Star and desktop.
+- docs: SKILL.md and AGENTS.md updated.
+- launcher: built in worktree ~/jl-waiting, unit tests running.

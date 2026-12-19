@@ -38,6 +38,7 @@ h1 { font-size:15px; font-weight:600; margin:0 0 32px; }
 .lanes .done .dot { background:var(--muted); }
 .health { font-size:13px; margin-top:8px; padding:6px 8px; border-left:3px solid var(--warn); color:var(--warn); }
 .health.bad { border-color:var(--bad); color:var(--bad); }
+.health b { font-weight:600; }
 </style>
 </head>
 <body>
@@ -79,23 +80,24 @@ async function render() {
       `<span class="pct">${done ? 'Done' : pct + '%'}</span></div>` +
       `<div class="bar"><div style="width:${pct}%"></div></div>` +
       (u.summary ? `<div class="sum">${esc(u.summary)}</div>` : '') +
-      (u.step && !done ? `<div class="step">${esc(u.step)}</div>` : '') +
+      (u.step && !done && !u.waiting ? `<div class="step">${esc(u.step)}</div>` : '') +
       (done ? '' : health(u)) +
       (done || !u.lanes || !u.lanes.length ? '' : '<ul class="lanes">' + u.lanes.map(l => {
         const m = mins(l.at);
-        const quiet = l.state === 'working' && m != null && m > QUIET_MIN;
+        const quiet = !u.waiting && l.state === 'working' && m != null && m > QUIET_MIN;
         const st = l.state === 'working' ? (quiet ? 'quiet for ' + span(m) : ago(m)) : l.state + ' · ' + ago(m);
         return `<li class="${esc(l.state)}${quiet ? ' quiet' : ''}"><span class="dot"></span><span class="ln">${esc(l.name)}</span>` +
           `<span class="la">${esc(st)}</span><span class="ls">${esc(l.step || '')}</span></li>`;
       }).join('') + '</ul>') +
       `<div class="meta">${u.done} of ${u.total} tasks${u.built ? ` · ${u.built} built, testing` : ''}` +
-      (!done && u.checked ? ` · checked ${ago(mins(u.checked))}` : '') + `</div></div>`;
+      (!done && !u.waiting && u.checked ? ` · checked ${ago(mins(u.checked))}` : '') + `</div></div>`;
   }).join('');
 }
 function health(u) {
   const m = mins(u.checked);
   const why = u.healthText ? ': ' + esc(u.healthText) : '';
   if (u.health === 'failed') return `<div class="health bad">Failed${why}</div>`;
+  if (u.waiting) return `<div class="health"><b>Waiting on you</b>: ${esc(u.waiting)}</div>`;
   if (u.health === 'stalled') return `<div class="health">Stalled${why}</div>`;
   if (u.health === 'paused') return `<div class="health">Paused${why}</div>`;
   if (m != null && m > QUIET_MIN) return `<div class="health">No check-in for ${esc(span(m))}: may have stopped</div>`;
