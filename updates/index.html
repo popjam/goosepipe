@@ -19,6 +19,8 @@ h1 { font-size:15px; font-weight:600; margin:0 0 32px; }
 .bar div { height:100%; background:var(--fg); transition:width .6s; }
 .meta { color:var(--muted); font-size:13px; margin-top:6px; font-variant-numeric:tabular-nums; }
 .step { color:var(--muted); font-size:13px; margin-top:6px; }
+.sum { font-size:13px; margin-top:8px; }
+.sum + .step { margin-top:4px; }
 .step + .meta { margin-top:2px; }
 .done .bar div { background:var(--muted); }
 :root { --warn:#b26b00; --bad:#c62828; --ok:#2e7d32; }
@@ -76,6 +78,7 @@ async function render() {
     return `<div class="u ${done ? 'done' : ''}"><div class="row"><span class="name">${esc(u.name)}</span>` +
       `<span class="pct">${done ? 'Done' : pct + '%'}</span></div>` +
       `<div class="bar"><div style="width:${pct}%"></div></div>` +
+      (u.summary ? `<div class="sum">${esc(u.summary)}</div>` : '') +
       (u.step && !done ? `<div class="step">${esc(u.step)}</div>` : '') +
       (done ? '' : health(u)) +
       (done || !u.lanes || !u.lanes.length ? '' : '<ul class="lanes">' + u.lanes.map(l => {
