@@ -86,10 +86,10 @@ async function render() {
         const m = mins(l.at);
         const quiet = !u.waiting && l.state === 'working' && m != null && m > QUIET_MIN;
         const st = l.state === 'working' ? (quiet ? 'quiet for ' + span(m) : ago(m)) : l.state + ' · ' + ago(m);
-        return `<li class="${esc(l.state)}${quiet ? ' quiet' : ''}"><span class="dot"></span><span class="ln">${esc(l.name)}</span>` +
+        return `<li class="${esc(l.state)}${quiet ? ' quiet' : ''}"><span class="dot"></span><span class="ln">${esc(l.name)}${l.machine ? " · " + esc(l.machine) : ""}</span>` +
           `<span class="la">${esc(st)}</span><span class="ls">${esc(l.step || '')}</span></li>`;
       }).join('') + '</ul>') +
-      `<div class="meta">${u.done} of ${u.total} tasks${u.built ? ` · ${u.built} built, testing` : ''}` +
+      `<div class="meta">${u.machine ? esc(u.machine) + " · " : ""}${u.done} of ${u.total} tasks${u.built ? ` · ${u.built} built, testing` : ''}` +
       (!done && !u.waiting && u.checked ? ` · checked ${ago(mins(u.checked))}` : '') + `</div></div>`;
   }).join('');
 }
